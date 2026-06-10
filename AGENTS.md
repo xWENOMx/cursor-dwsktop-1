@@ -14,13 +14,31 @@ No services are defined or required. There is nothing to start, lint, test, or b
 
 ### VM toolchain
 
-The cloud VM provides standard development tools out of the box:
+Verified on the Cursor Cloud VM (2026-06-10):
 
-- **Node.js** (v22 via nvm) with `npm`, `pnpm`, and `yarn`
-- **Python 3.12** with `pip`
-- **Git**
+| Tool | Version |
+|------|---------|
+| Node.js | v22.14.0 |
+| npm | 10.9.7 |
+| pnpm | 10.33.3 |
+| yarn | 1.22.22 |
+| Python | 3.12.3 |
+| pip | 24.0 |
+| Git | 2.43.0 |
+
+Docker is **not** installed on this VM.
 
 When this repo gains a stack (e.g. `package.json`, `pyproject.toml`, `docker-compose.yml`), update the VM update script in Cursor Cloud settings to install dependencies (e.g. `npm install`, `pnpm install`, `pip install -r requirements.txt`).
+
+### Environment smoke check
+
+Until application code exists, verify the VM with:
+
+```bash
+node -e "console.log('node ok')"
+python3 -c "print('python ok')"
+git status
+```
 
 ### Lint / test / run
 
